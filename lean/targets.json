@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-052040-1AFD-KotesovecA368959ConjectureTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $m$ and an integer $s\\ge 2$, let\n$$\nS_m(s)=\\sum_{k=0}^{m-1}\\exp\\!\\left(\\frac{2\\pi i\\,k^s}{m}\\right).\n$$\nLet $A$ be the set of terms of OEIS A368959, consisting of the positive integers $m$ for which $S_m(s)\\ne 0$ for every integer $s\\ge 2$. Let $B$ be the set of terms of OEIS A338325, consisting of the positive integers whose prime factorization has every exponent equal to $2$ or $3$.\n\nProve that\n$$\nB\\cup\\{243,972,1944,2401\\}\\subseteq A.\n$$",
+          "title": "Kotěšovec’s second conjecture for OEIS A368959",
+          "value": "The conjecture gives a condition on prime exponents that guarantees nonvanishing in every degree at least two. It also identifies four further moduli with this nonvanishing property."
+        },
+        "zh": {
+          "statement": "对正整数 $m$ 和满足 $s\\ge 2$ 的整数 $s$，令\n$$\nS_m(s)=\\sum_{k=0}^{m-1}\\exp\\!\\left(\\frac{2\\pi i\\,k^s}{m}\\right).\n$$\n设 $A$ 为 OEIS A368959 的项所成的集合，即对每个整数 $s\\ge 2$ 都满足 $S_m(s)\\ne 0$ 的正整数 $m$ 的集合。设 $B$ 为 OEIS A338325 的项所成的集合，即素因数分解中每个指数都是 $2$ 或 $3$ 的正整数的集合。\n\n证明\n$$\nB\\cup\\{243,972,1944,2401\\}\\subseteq A.\n$$",
+          "title": "Kotěšovec 的 OEIS A368959 第二猜想",
+          "value": "这条猜想给出一个素因数指数条件，保证每个不小于 2 的次数对应的指数和均非零。它还给出另外四个具备这一性质的模数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Václav Kotěšovec"
+        ],
+        "locator": "OEIS A368959, internal record #25 (16 January 2024). COMMENTS (%C), second entry, “Conjecture 2: This sequence contains all the terms from A338325, plus 243, 972, 1944, 2401, ...” The sequence is defined in NAME (%N).",
+        "path": "README.md",
+        "prior_credit": "Václav Kotěšovec posed Conjecture 2 in OEIS A368959. TrureTuring proves the full inclusion and the four specified memberships in D5.S3.Arith.CharacterSums.KotesovecConjectureTwo.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "709edae708ffb71734babbdd0eced2529640e0f5",
+        "sha256": "12a7865564cb00181108d38af5f021ee662c082dfd39997e6cf169faad5fd0e0"
+      },
+      "state": "preparing",
+      "target_digest": "82c2b032c8bbcc3d5e7755ddea0a78dfac514331da5fbaf7e3e655c39068206f"
+    }
+  }
 }
