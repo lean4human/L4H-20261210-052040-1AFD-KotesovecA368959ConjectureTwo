@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m equal to one the range contains the single index zero. At degree two the summand uses the square of the index.",
+      "clause": "complete-sum",
+      "conclusion": "The summand is the complex exponential with argument two times pi times the imaginary unit times k raised to s, divided by m.",
+      "definitions": "Finset.range m supplies the complete interval. Lean computes k raised to s in the natural numbers, then casts it into the complex exponential.",
+      "dependencies": "The definition uses Mathlib finite sums, natural powers, complex division and exponentiation, Real.pi and Complex.I.",
+      "hypotheses": "The statement uses positive moduli and degrees at least two. The membership predicate supplies these conditions when the sum is used.",
+      "nonvacuity": "For every positive modulus the index range contains zero, and degree two is available in the stated domain.",
+      "quantifiers": "For each positive integer m and each integer s at least two, the index k visits each integer from zero through m minus one once.",
+      "scope_and_credit": "The sum and limits come from the NAME entry of Kotěšovec’s OEIS A368959, internal record #25.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard excludes modulus zero and degrees zero and one. For modulus one the sum has value one for every allowed degree.",
+      "clause": "a368959-membership",
+      "conclusion": "For each degree in the stated domain the value of the complex sum differs from zero.",
+      "definitions": "The set called A in the manuscript is represented by a368959Contains, which uses the same complete exponential sum.",
+      "dependencies": "This predicate uses a368959MonomialSum and the natural order. Its degree domain agrees with the integers at least two.",
+      "hypotheses": "The conjunction requires 0 < m, and 2 ≤ s is the antecedent of the degree condition for each s.",
+      "nonvacuity": "Degree two lies in the quantified domain, and the modulus one provides an instance of membership.",
+      "quantifiers": "Membership fixes a positive modulus m and requires the inequality for every natural degree s at least two.",
+      "scope_and_credit": "This is the A368959 definition in the NAME entry of Kotěšovec’s internal record #25.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulus zero fails positivity, modulus one passes the empty prime-factor test, and a prime itself has exponent one.",
+      "clause": "a338325-membership",
+      "conclusion": "The set called B consists exactly of the positive moduli satisfying the exponent condition at each of their prime factors.",
+      "definitions": "For each such p, m.factorization p gives its natural exponent and the disjunction permits either two or three.",
+      "dependencies": "The predicate uses Mathlib Nat.primeFactors and Nat.factorization to encode prime support and multiplicity.",
+      "hypotheses": "The modulus must be positive, and the exponent test is restricted to members of m.primeFactors.",
+      "nonvacuity": "Modulus one belongs by the empty factorization, and modulus four has the sole prime exponent two.",
+      "quantifiers": "For each positive modulus m the predicate quantifies over every prime p in the prime factorization support of m.",
+      "scope_and_credit": "The exponent condition is the NAME definition of OEIS A338325, the sequence referenced by Kotěšovec.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This is the empty factorization case. The complete sum at modulus one has one summand, with index zero.",
+      "clause": "empty-factorization",
+      "conclusion": "The set definition yields membership of one, and the universally quantified inclusion covers that modulus.",
+      "definitions": "The manuscript’s B is a338325Contains, whose conjunction records positivity and the prime-factor test.",
+      "dependencies": "The inference uses the prime-factor set of one and the definition of a338325Contains from Mathlib objects.",
+      "hypotheses": "The modulus one satisfies 0 < m. Its prime-factor set is empty, so there is no exponent to test.",
+      "nonvacuity": "The example exhibits an actual input satisfying the family hypothesis, and the available degrees include two.",
+      "quantifiers": "The manuscript fixes the modulus to one. The universal exponent test then ranges over an empty finite set.",
+      "scope_and_credit": "The frozen manuscript makes explicit a boundary case of the OEIS A338325 prime-factor definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulus one is covered through the empty factorization. A modulus with a prime exponent outside two and three falls outside this premise.",
+      "clause": "family-inclusion",
+      "conclusion": "Every term of A338325 belongs to A368959. This is the part of the displayed subset relation supplied by B.",
+      "definitions": "B refers to a338325Contains, and A refers to a368959Contains with nonvanishing at every degree at least two.",
+      "dependencies": "The family implication uses both membership predicates and the complete sum. The fixed upstream family_inclusion supplies its proof.",
+      "hypotheses": "For this implication the premise is positivity of m and the exponent test on every prime dividing m, supplied by membership in B.",
+      "nonvacuity": "The implication has concrete inputs, including modulus one and modulus four. Each has degrees in the nonvanishing test.",
+      "quantifiers": "The first conjunct quantifies over every natural modulus m and uses membership in B as its antecedent.",
+      "scope_and_credit": "This is the universal family inclusion in Kotěšovec’s second COMMENTS entry of A368959, with the TrureTuring proof credited separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The named modulus is the fifth power of three. Its factorization 3^5 has an exponent outside two and three.",
+      "clause": "membership-243",
+      "conclusion": "The displayed union inclusion asserts that 243 belongs to A368959. The corresponding Lean conjunct asserts this membership directly.",
+      "definitions": "The occurrence of 243 inside the displayed set is expressed by a368959Contains 243 and uses the same complex sum as A.",
+      "dependencies": "This conjunct uses a368959Contains at 243. The pinned claimTwo has the corresponding conjunct, which result proves.",
+      "hypotheses": "The modulus 243 is a positive literal. Its membership conjunct requires the degree bound and hence covers degree two onwards.",
+      "nonvacuity": "The literal 243 is positive, and degree two supplies an instance of the universal degree test for this modulus.",
+      "quantifiers": "The extra conjunct fixes the modulus to 243 and requires the nonvanishing test for every natural degree at least two.",
+      "scope_and_credit": "Kotěšovec names 243 in the second COMMENTS entry of OEIS A368959. The corresponding proof is attributed to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The named modulus is the product of four and 243. Its factorization 2^2 × 3^5 has an exponent outside two and three.",
+      "clause": "membership-972",
+      "conclusion": "The displayed union inclusion asserts that 972 belongs to A368959. The corresponding Lean conjunct asserts this membership directly.",
+      "definitions": "The occurrence of 972 inside the displayed set is expressed by a368959Contains 972 and uses the same complex sum as A.",
+      "dependencies": "This conjunct uses a368959Contains at 972. The pinned claimTwo has the corresponding conjunct, which result proves.",
+      "hypotheses": "The modulus 972 is a positive literal. Its membership conjunct requires the degree bound and hence covers degree two onwards.",
+      "nonvacuity": "The literal 972 is positive, and degree two supplies an instance of the universal degree test for this modulus.",
+      "quantifiers": "The extra conjunct fixes the modulus to 972 and requires the nonvanishing test for every natural degree at least two.",
+      "scope_and_credit": "Kotěšovec names 972 in the second COMMENTS entry of OEIS A368959. The corresponding proof is attributed to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The named modulus is the product of eight and 243. Its factorization 2^3 × 3^5 has an exponent outside two and three.",
+      "clause": "membership-1944",
+      "conclusion": "The displayed union inclusion asserts that 1944 belongs to A368959. The corresponding Lean conjunct asserts this membership directly.",
+      "definitions": "The occurrence of 1944 inside the displayed set is expressed by a368959Contains 1944 and uses the same complex sum as A.",
+      "dependencies": "This conjunct uses a368959Contains at 1944. The pinned claimTwo has the corresponding conjunct, which result proves.",
+      "hypotheses": "The modulus 1944 is a positive literal. Its membership conjunct requires the degree bound and hence covers degree two onwards.",
+      "nonvacuity": "The literal 1944 is positive, and degree two supplies an instance of the universal degree test for this modulus.",
+      "quantifiers": "The extra conjunct fixes the modulus to 1944 and requires the nonvanishing test for every natural degree at least two.",
+      "scope_and_credit": "Kotěšovec names 1944 in the second COMMENTS entry of OEIS A368959. The corresponding proof is attributed to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The named modulus is the fourth power of seven. Its factorization 7^4 has an exponent outside two and three.",
+      "clause": "membership-2401",
+      "conclusion": "The displayed union inclusion asserts that 2401 belongs to A368959. The corresponding Lean conjunct asserts this membership directly.",
+      "definitions": "The occurrence of 2401 inside the displayed set is expressed by a368959Contains 2401 and uses the same complex sum as A.",
+      "dependencies": "This conjunct uses a368959Contains at 2401. The pinned claimTwo has the corresponding conjunct, which result proves.",
+      "hypotheses": "The modulus 2401 is a positive literal. Its membership conjunct requires the degree bound and hence covers degree two onwards.",
+      "nonvacuity": "The literal 2401 is positive, and degree two supplies an instance of the universal degree test for this modulus.",
+      "quantifiers": "The extra conjunct fixes the modulus to 2401 and requires the nonvanishing test for every natural degree at least two.",
+      "scope_and_credit": "Kotěšovec names 2401 in the second COMMENTS entry of OEIS A368959. The corresponding proof is attributed to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "69366bbb33fbd0caf3c5755ed7aa19ab27b09328517ac9922ea38767dc7983e0",
+  "repository": "lean4human/L4H-20261210-052040-1AFD-KotesovecA368959ConjectureTwo",
+  "reviewer_operation": "site-review-8jHUMYle1a0q9V4umgVIrSjv7vM8SnxejKnNSiH5Kvg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The NAME entry provides a complete sum over the residues from zero to m minus one and requires nonvanishing at every integer degree at least two. The manuscript and target retain those ranges, the positive modulus domain and the A338325 prime-exponent definition, including its empty factorization case. The second COMMENTS entry gives every A338325 term and lists 243, 972, 1944 and 2401. The positive target covers the family and every named modulus. The ellipsis leaves further examples unspecified. The first COMMENTS entry gives the separately posed inclusion from A368959 into A001694.",
+  "source_digest": "12a7865564cb00181108d38af5f021ee662c082dfd39997e6cf169faad5fd0e0",
+  "target_id": "proposition"
+}

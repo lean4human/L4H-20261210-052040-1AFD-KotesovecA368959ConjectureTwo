@@ -24,6 +24,30 @@
           "value": "这条猜想给出一个素因数指数条件，保证每个不小于 2 的次数对应的指数和均非零。它还给出另外四个具备这一性质的模数。"
         }
       },
+      "review": {
+        "boundary_cases": "The positivity guards exclude modulus zero. At modulus one the prime-factor test is empty and the sum has a single term equal to one. Degree two is included.",
+        "correspondence": {
+          "conclusion": "The target is a conjunction of the implication from A338325 membership to A368959 membership for all moduli and the A368959 memberships of 243, 972, 1944 and 2401.",
+          "correspondence": "The sum limits and summand agree with the NAME entry. The subset with a union on the left is expressed as family inclusion together with four individual memberships.",
+          "definitions": "Lean represents the complete sum via Finset.range and Complex.exp, A368959 via positivity and universal nonvanishing, and A338325 via positivity and prime-factor exponents two or three.",
+          "hypotheses": "Moduli are positive. The degree test applies to every integer at least two, represented by natural degrees with the same lower bound. The family implication takes A338325 membership as its premise.",
+          "reviewer": "site-review-8jHUMYle1a0q9V4umgVIrSjv7vM8SnxejKnNSiH5Kvg",
+          "scope": "The clause covers the family and each explicit modulus named in Conjecture 2 of record #25. The trailing ellipsis leaves the list of further examples unspecified. The positive proposition uses inclusion.",
+          "source_statement": "The NAME entry defines A368959 by the complete sum and its universal degree test. The second COMMENTS entry asserts the A338325 inclusion and explicitly names 243, 972, 1944 and 2401."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own predicates. The existing proof cites TrureTuring at the full SHA 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "domains": "Lean uses natural numbers for moduli, indices and degrees, with positivity for moduli and a lower bound of two for degrees. The summation takes place over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "14cc0826525d4a6278b6ca89a111c590e69c354595cd720976351d2be8e3bc0f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "69366bbb33fbd0caf3c5755ed7aa19ab27b09328517ac9922ea38767dc7983e0"
+        },
+        "nonvacuity": "The family premise is inhabited by modulus one and by prime squares such as four. For each positive modulus the index range is nonempty and at least the degree two must be checked.",
+        "preparer": "site-publication-709edae708ffb71734babbdd0eced2529640e0f5",
+        "reviewer": "site-review-8jHUMYle1a0q9V4umgVIrSjv7vM8SnxejKnNSiH5Kvg",
+        "source_sha256": "12a7865564cb00181108d38af5f021ee662c082dfd39997e6cf169faad5fd0e0",
+        "target_digest": "82c2b032c8bbcc3d5e7755ddea0a78dfac514331da5fbaf7e3e655c39068206f"
+      },
       "source": {
         "authors": [
           "Václav Kotěšovec"
@@ -34,7 +58,7 @@
         "revision": "709edae708ffb71734babbdd0eced2529640e0f5",
         "sha256": "12a7865564cb00181108d38af5f021ee662c082dfd39997e6cf169faad5fd0e0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "82c2b032c8bbcc3d5e7755ddea0a78dfac514331da5fbaf7e3e655c39068206f"
     }
   }
